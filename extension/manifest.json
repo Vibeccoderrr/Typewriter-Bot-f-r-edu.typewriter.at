@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Typewriter Assist für EDU",
+  "version": "1.1.4",
+  "description": "Erkennt den Übungstext in Typewriter EDU und zeigt Richtwerte für Tempo, Fehlerquote und Mindestnote.",
+  "permissions": ["activeTab", "tabs", "storage", "debugger", "scripting"],
+  "host_permissions": ["https://edu.typewriter.at/*"],
+  "action": {
+    "default_title": "Typewriter Assist",
+    "default_popup": "popup.html"
+  },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://edu.typewriter.at/*"],
+      "js": ["canvas-reader.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://edu.typewriter.at/*"],
+      "js": ["grade-target.js", "reader.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

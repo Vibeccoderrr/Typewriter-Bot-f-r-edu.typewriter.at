@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Typewriter Assist</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <main>
+    <header><span class="logo">⌨</span><div><strong>Typewriter Assist</strong><small>für EDU</small></div></header>
+    <button id="recognize" class="recognize">Typewriter-Zeile neu lesen</button>
+    <label for="text">Live-Inhalt des Zeichenfelds <span id="charcount">–</span></label>
+    <textarea id="text" readonly placeholder="Suche das Typewriter-Zeichenfeld …"></textarea>
+    <div class="row"><label for="speed">Tempo</label><span><b id="speedval">600</b> Anschläge/Min</span></div>
+    <input id="speed" type="range" min="60" max="1200" step="20" value="600">
+    <div class="row"><label for="errors">Fehlerquote</label><span><b id="errorsval">3</b>%</span></div>
+    <input id="errors" type="range" min="0" max="30" value="3">
+    <div class="row"><label>Mindestnote</label></div>
+    <div id="targetGrade" class="grade-options" role="group" aria-label="Mindestnote">
+      <button type="button" class="grade-option" data-grade="1">Note 1</button>
+      <button type="button" class="grade-option" data-grade="2">Note 2</button>
+      <button type="button" class="grade-option" data-grade="3">Note 3</button>
+      <button type="button" class="grade-option" data-grade="4">Note 4</button>
+    </div>
+    <div id="gradeHint" class="grade-hint"></div>
+    <div class="row countdown"><label for="countdown">Wechselzeit</label><select id="countdown"><option value="3">3 Sekunden</option><option value="5" selected>5 Sekunden</option><option value="8">8 Sekunden</option><option value="10">10 Sekunden</option></select></div>
+    <div class="status"><i></i><span id="status">Bereit. Öffne eine Schreibübung.</span></div>
+    <div class="progress"><span id="progress"></span></div>
+    <div class="buttons"><button id="start" class="start">Tippen starten</button><button id="stop" class="stop" disabled>Stop</button></div>
+    <p class="note">Liest den Text in kurzen Abschnitten neu ein, damit die Eingabe schneller läuft. Im Countdown ins Eingabefeld klicken.</p>
+  </main>
+  <script src="grade-target.js"></script>
+  <script src="popup.js"></script>
+</body></html>
